@@ -4,12 +4,15 @@ Dec 25, 2026 · @David
 
 ## Quick reference
 
-Edit the code, try it on the PC, build, deploy. Tablets pick up the change when next opened online.
+Edit the code, try it on the PC, save it to GitHub, build, deploy. Tablets pick up the change when next opened online.
 
 ```powershell
 cd C:\9-personal\brynja\SR-stats
 npm test          # check the scoring rules
 npm run dev       # try changes at http://localhost:5181 (Ctrl+C to stop)
+git add .
+git commit -m "Describe the change"
+git push          # save to GitHub
 npm run build     # compile into dist\
 npx wrangler deploy --assets=./dist --name hbvb-stats --compatibility-date=2026-12-01
 ```
@@ -18,13 +21,15 @@ Live app: [hbvb-stats.david-rodgers-vb.workers.dev](https://hbvb-stats.david-rod
 
 ## Making edits
 
-Back up first, because the project has no version history:
+Start from a clean, current copy, so any edit can be undone:
 
 ```powershell
 cd C:\9-personal\brynja\SR-stats
-Compress-Archive -Path src, public, images, *.json, *.ts, *.html, *.md, *.txt `
-    -DestinationPath "backup-$(Get-Date -Format yyyy-MM-dd-HHmm).zip"
+git status     # should say "working tree clean"
+git pull       # get any changes made elsewhere
 ```
+
+If `git status` lists changes you want to keep, commit them first (see Save to GitHub).
 
 Then either:
 
@@ -57,6 +62,22 @@ Run these in `C:\9-personal\brynja\SR-stats`, in order:
 4. `npm run preview` (optional) serves exactly what you will publish, at http://localhost:5180.
 
 On a new PC, or if `node_modules` is missing, run `npm install` first. A “port already in use” error means an earlier copy is still running.
+
+## Save to GitHub
+
+Once a change works, commit and push it before publishing, so the code behind the live app is saved:
+
+```powershell
+git status                            # see what changed
+git add .
+git commit -m "Describe the change"
+git push
+```
+
+- **Repository:** [davidvb11758/sr-stats](https://github.com/davidvb11758/sr-stats), branch `main`.
+- **Pushing saves code only.** It doesn’t publish the app or back up stats.
+- **Left out by `.gitignore`:** `node_modules`, `dist`, `.wrangler`, zips and CSVs. Exported CSVs hold player names, so don’t force them in.
+- **On a new PC:** `git clone https://github.com/davidvb11758/sr-stats.git`, then `cd sr-stats` and `npm install`.
 
 ## Publish to Cloudflare
 
@@ -99,5 +120,6 @@ Always open it from the icon afterwards, because a browser tab can keep a separa
 ## If something goes wrong
 
 - **A tablet shows the old version.** Open the live app on the PC. If the PC is new, close and reopen the tablet app on Wi-Fi. If the PC is old too, run the build and publish steps again.
-- **A published change broke something.** Run the rollback command above, fix the code, then publish again.
+- **Uncommitted edits went wrong.** `git restore --staged --worktree .` returns the files to the last commit. The discarded edits can’t be recovered. New files you never added stay.
+- **A published change broke something.** Run the rollback command above to fix the live app. If your last commit caused it, `git revert --no-edit HEAD` and then `git push` undo it in the code too.
 - **A lost or wiped tablet.** Its stats go with it. **Export CSV** saves a copy you can read, but the app can’t load it back. Export after practices, and try it once so you know where the file goes.
