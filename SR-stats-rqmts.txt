@@ -1,0 +1,45 @@
+SR-stats application: Track Serve-Receive outcome and show continuous stats
+
+Goal: create a mobile app that will help a volleyball team track serve-receive stats, by player.
+REVISED rqmts
+
+Use same technology as: 9-personal/david/clickscout
+1. This is a text-only app
+2. This will use a list a players on a team.
+3. Touch app that works on android and ipad
+4. Maintain a list of player names & their Serve-Receive average
+5. A setup-screen will allow entry of each player's name (eg:  David R,  or David J)
+6  Maintain a stats for (a) session serve-receive stat (average) and (b) cummulative serve-receive stat
+7. Collection screen is tabular.  
+8. Keep the date & time each session started. (eg. 12/25/2026 2:00pm practice or 12/25/2026 6:00 pm match)
+   Keep the serve-receive rating for each serve-receive attempt for every session.  (this is needed to compute the cummulative stats and can be used to review previous date(s))
+9. During a session, allow the user to select a subset of the roster - call this a Drill. (on a modal popup?)
+* Only these players will display on the collection screen.
+* allow the user to drag/drop the list of names in user-specified order
+* allow the user to edit the subset of players.
+* allow the user to close the Drill modal with a "Begin" button.
+10. columnns in the collection table are:
+* serve-receive rating for the session (to 2 decimal places)
+* Player name
+* up to 20 columns to hold a serve-receive rating.
+* serve-receive rating cummulative value (to 2 decimal places)
+11. Update the session stat and the cummulative stat right after each serve-receive attempt is recorded.
+12. Allow the user to "End the Drill".
+* this will display the full roster of players on the "collection screen", but display as a read-only screen. Display in alpha order by player name.
+13. To record a serve-receive rating, tap the players name. Display a popup box with choices with values  3,2,1,0. User clicks the desired value.  This serve-receive ratng is displayed on the next available column for the player and the on-screen stats are updated.
+* display the modal popup with the rating just to the right of the player name, eg 3,2,1,0. 
+14. Provide buttons (options) to 
+* start a new session.  use system date & time. Select Game or Practice.
+* start a new Drill.
+* end a session
+15. Allow undo of most recent rating given
+16. retrieve prior sessions and display on screen.
+
+Future features
+B. edit a rating within the current session (delete the rating, change value (3,2,1,0))
+
+= = = = =
+customize app for hamilton high school
+1. use the 2 files under sr-stats/images.  use this for color scheme.
+2. Update the app to use the new color scheme.
+3. Update the title of the app to be "HBVB Stats"

@@ -1,0 +1,145 @@
+/* Hamilton High School colors, taken from the two files in images/. */
+:root {
+  --maroon: #98002e;  /* the H in HHS.svg */
+  --black: #231f20;   /* its outline */
+  --white: #fff;
+  --gray: #dcdcdc;    /* the rule on the school banner */
+  --bg: #420d17;      /* the banner background */
+  /* Shades of the banner maroon for layering, and a tint for secondary text. */
+  --card: #52121e; --panel: #621725; --line: #7a2b3a; --edge: #a8606c; --muted: #e2c6cb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--white); font: 17px system-ui, sans-serif; }
+button, input { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; min-height: 48px; padding: 8px 16px; }
+input::placeholder { color: var(--muted); }
+button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--white); border-color: var(--white); color: var(--maroon); font-weight: 700; }
+button.big { min-width: 160px; min-height: 72px; font-size: 22px; }
+button.danger { background: var(--black); color: #ffc2cb; }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.error { background: var(--white); color: var(--maroon); font-weight: 600; padding: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 56px; height: 56px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.end { justify-content: flex-end; }
+.grow { flex: 1; min-width: 0; }
+.page { max-width: 1000px; margin: auto; padding: 20px; display: grid; gap: 14px; }
+h1, h2, h3, p { margin: 0; } h1 { font-size: 28px; } h2 { font-size: 20px; } h3 { font-size: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+.past { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; text-align: left; padding: 12px 16px; }
+
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); }
+
+.roster th, .roster td { padding: 8px; text-align: right; }
+.roster th:first-child, .roster td:first-child { text-align: left; overflow-wrap: anywhere; }
+
+/* Collection screen: the header row, names and averages stay put while ratings scroll. */
+.collect { --name-w: 140px; --stat-w: 82px; height: 100dvh; display: flex; flex-direction: column; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 8px; flex: none; }
+.title { flex: 1; min-width: 220px; }
+.title h1 { font-size: 18px; }
+.title p { font-size: 14px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-left: auto; }
+.undo { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scroll-padding: 40px var(--stat-w) 0 calc(var(--stat-w) + var(--name-w)); }
+.sheet table { table-layout: fixed; min-width: calc(var(--name-w) + 2 * var(--stat-w) + var(--columns) * 30px); }
+.c-name { width: var(--name-w); }
+.c-stat { width: var(--stat-w); }
+.sheet th, .sheet td { height: 52px; padding: 0; text-align: center; border-right: 1px solid var(--line); background: var(--bg); }
+.sheet thead th { position: sticky; top: 0; z-index: 2; height: 40px; background: var(--black); color: var(--white); font-size: 13px; }
+.sheet .session, .sheet .who, .sheet .total { position: sticky; z-index: 1; }
+.sheet .session { left: 0; }
+.sheet .who { left: var(--stat-w); text-align: left; border-right: 2px solid var(--gray); }
+.sheet .total { right: 0; border-left: 2px solid var(--gray); }
+/* The two averages in the logo's colors: this session on black, cumulative on maroon. */
+.sheet td.session, .sheet td.total { font-weight: 700; font-size: 19px; }
+.sheet td.session { background: var(--black); }
+.sheet td.total { background: var(--maroon); }
+.sheet thead .session, .sheet thead .who, .sheet thead .total { z-index: 3; }
+.sheet thead .who { padding-left: 10px; }
+.sheet thead .total { background: var(--maroon); }
+.sheet td { font-size: 20px; }
+.sheet td.newest { background: var(--white); color: var(--maroon); font-weight: 700; }
+.short { display: none; }
+
+/* A name is a button during a drill, and plain text when the table is read-only. */
+.who .name { display: grid; align-content: center; width: 100%; height: 51px; min-height: 0; border: 0; border-radius: 0; padding: 0 10px; text-align: left; line-height: 1.15; font-weight: 600; }
+.who button.name:active { background: var(--maroon); }
+.who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who small { color: var(--muted); font-weight: 400; font-size: 12px; }
+
+dialog { background: var(--card); color: var(--white); padding: 0; }
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+
+/* Rating popup: one row, placed beside the tapped name (see RatingPopup). */
+.sheet tr.picking .who .name { background: var(--white); color: var(--maroon); }
+.sheet tr.picking .who small { color: var(--maroon); }
+dialog.rating { position: fixed; margin: 0; right: auto; bottom: auto; width: max-content; max-width: none; border: 2px solid var(--white); border-radius: 12px; }
+/* Exactly one table row tall (52px), so it can line up even with the bottom row. */
+.ratings { display: flex; gap: 6px; padding: 0 4px; }
+.ratings button { width: 68px; height: 48px; font-size: 28px; font-weight: 700; padding: 0; background: var(--maroon); }
+.ratings .close { width: 52px; margin-left: 6px; background: var(--black); color: var(--muted); font-size: 22px; font-weight: 400; }
+
+/* Drill popup */
+dialog.picker { width: min(640px, 96vw); max-width: none; height: min(720px, 94dvh); max-height: none; border: 2px solid var(--gray); border-radius: 14px; }
+dialog.picker[open] { display: flex; flex-direction: column; }
+dialog.picker::backdrop { background: rgb(0 0 0 / .65); }
+.picker header { padding: 10px 12px; }
+.picker header p { font-size: 14px; }
+.picker footer { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--line); }
+.picker footer .primary { min-width: 160px; }
+.columns { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 8px; padding: 0 12px 10px; }
+.columns section { display: flex; flex-direction: column; min-height: 0; gap: 6px; }
+.column-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.column-head button { padding: 4px 10px; font-size: 15px; }
+.column { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.column ol, .column ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.column ol { min-height: 100%; align-content: start; }
+.column ol li { display: flex; align-items: center; gap: 4px; background: var(--panel); border-radius: 8px; }
+.column li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.column li.dragged { background: var(--maroon); outline: 2px solid var(--white); outline-offset: -2px; }
+.column li .handle { flex: none; width: 48px; padding: 0; font-size: 24px; cursor: grab; touch-action: none; }
+.column li .remove { flex: none; width: 44px; padding: 0; color: var(--muted); background: none; border: 0; }
+.column ul button { width: 100%; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 8px 10px; }
+
+/* Phones on their side: give the drill lists the height. */
+@media (max-height: 500px) {
+  .picker header { display: flex; align-items: baseline; gap: 12px; padding: 4px 12px; }
+  .picker footer { padding: 4px 12px; }
+  .columns { padding-bottom: 4px; }
+  .column-head button { min-height: 40px; }
+}
+
+@media (max-width: 700px) {
+  .collect { --name-w: 104px; --stat-w: 62px; }
+  .title { min-width: 0; }
+  .title h1 { font-size: 16px; }
+  .actions { flex-basis: 100%; }
+  .actions button { flex: 1 1 auto; }
+  .bar button { padding: 6px 8px; font-size: 14px; }
+  .sheet td.session, .sheet td.total { font-size: 17px; }
+  .ratings { gap: 4px; }
+  .ratings button { width: 46px; }
+  .ratings .close { width: 40px; margin-left: 0; }
+  .roster button { padding: 8px 10px; }
+}
+
+/* Phones held upright: narrower fixed columns so the popup still fits beside the name. */
+@media (max-width: 440px) {
+  .collect { --name-w: 88px; --stat-w: 52px; }
+  .who .name { padding: 0 6px; }
+  .sheet thead .who { padding-left: 6px; }
+  .long { display: none; }
+  .short { display: inline; }
+  .ratings { gap: 3px; padding: 0 3px; }
+  .ratings button { width: 42px; }
+  .ratings .close { width: 34px; }
+  .column-head h3 { font-size: 13px; }
+  .column-head button { padding: 4px 6px; font-size: 13px; }
+  .column li .handle { width: 40px; }
+  .column li .remove { width: 34px; }
+}
